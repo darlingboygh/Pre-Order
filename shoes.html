@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Shoes | PreOrder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050a10;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --accent-blue: #007aff;
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --success: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body { 
+            background-color: var(--bg); 
+            color: var(--text-main);
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 50% 0%, #001f3f, #050a10);
+            padding-bottom: 100px;
+        }
+
+        /* --- Floating Modern Header --- */
+        header {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1200px; padding: 15px 30px;
+            background: rgba(10, 20, 30, 0.8); backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); border-radius: 100px;
+            display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+        }
+
+        .logo { font-size: 1.4rem; font-weight: 800; text-decoration: none; color: #fff; }
+        .logo span { color: var(--accent-blue); }
+
+        .cart-trigger {
+            background: var(--accent-blue); color: white; padding: 8px 20px;
+            border-radius: 50px; font-weight: 600; cursor: pointer; border: none;
+        }
+
+        /* --- Hero Section --- */
+        .hero { padding: 150px 6% 60px; text-align: center; }
+        .hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; }
+        .back-btn { color: var(--accent-blue); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+        /* --- Product Grid --- */
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px; padding: 0 6%; max-width: 1300px; margin: 0 auto;
+        }
+
+        .card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 30px; overflow: hidden; transition: 0.4s;
+            display: flex; flex-direction: column;
+        }
+
+        .card:hover { transform: translateY(-10px); border-color: var(--accent-blue); }
+
+        .card-img { width: 100%; height: 260px; overflow: hidden; transform: scale(1.1); }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; }
+        .card:hover .card-img img { transform: scale(1.1); }
+
+        .card-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-body h3 { font-size: 1.5rem; margin-bottom: 15px; }
+
+        /* Specs Styling */
+        .specs-label { font-size: 0.7rem; font-weight: 800; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; }
+        .spec-list { list-style: none; margin-bottom: 25px; }
+        .spec-list li { font-size: 0.9rem; color: var(--text-dim); margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .spec-list li::before { content: "✓"; color: var(--accent-blue); font-weight: 900; }
+
+        .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+        .price { font-size: 1.4rem; font-weight: 800; color: #fff; }
+
+        .add-btn {
+            background: white; color: var(--bg); border: none; padding: 12px 20px;
+            border-radius: 14px; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .add-btn:hover { background: var(--accent-blue); color: white; }
+
+        /* --- Ultra-Modern Cart Sidebar --- */
+        #cart-sidebar {
+            position: fixed; top: 0; right: -100%; width: 400px; height: 100%;
+            background: rgba(5, 10, 16, 0.98); backdrop-filter: blur(30px);
+            z-index: 2000; transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 40px; border-left: 1px solid var(--glass-border);
+            display: flex; flex-direction: column;
+        }
+        #cart-sidebar.active { right: 0; }
+
+        .cart-items { flex-grow: 1; overflow-y: auto; margin: 30px 0; }
+        .cart-item {
+            background: rgba(255,255,255,0.05); padding: 15px; border-radius: 18px;
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;
+        }
+
+        .cart-total-section { border-top: 1px solid var(--glass-border); padding-top: 20px; }
+        .total-row { display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
+        .free-ship { color: var(--success); text-align: center; font-size: 0.85rem; font-weight: 700; margin-bottom: 20px; display: block; }
+
+        .whatsapp-btn {
+            background: var(--success); color: white; border: none; width: 100%;
+            padding: 20px; border-radius: 18px; font-weight: 800; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1rem;
+        }
+
+        .overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:1999; }
+        .overlay.active { display:block; }
+
+        @media (max-width: 500px) { #cart-sidebar { width: 100%; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">Pre<span>Order</span></a>
+    <button class="cart-trigger" onclick="toggleCart()">
+        Cart (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<div class="hero">
+    <a href="index.html" class="back-btn">← Back to Hub</a>
+    <h1>Men's Wear</h1>
+</div>
+
+<div class="grid">
+    <!-- Product 1 -->
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/Banagat Men's PU Leather Oxfords Loafers Brogues.jpg" alt="Banagat Men's PU Leather Oxfords Loafers Brogues">
+        </div>
+        <div class="card-body">
+            <h3>Banagat Men's PU Leather Oxfords Loafers Brogues</h3>
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Choose your leather shoe size based on EU standards; one size bigger than sneakers if needed</li>
+                <li>These shoes feature a breathable, soft fabric upper, comfortable round toe,
+                     and a durable, non-slip rubber sole.</li>
+                <li>They’re perfect for casual, sports, office, and outdoor activities, offering style and comfort.</li>
+                <li>Available Sizes: 41, 42, 43, 44, 45</li>
+                
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="174.64">GH₵ 174.64</span>
+                <button class="add-btn" onclick="addToCart('Banagat Men\'s PU Leather Oxfords Loafers Brogues', 174.64)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/GALUIN Fashion Men's Shoes Casual Breathable.jpg" alt="GALUIN Fashion Men's Shoes Casual Breathable">
+        </div>
+        <div class="card-body">
+            <h3>GALUIN Fashion Men's Shoes Casual Breathable</h3>
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>These breathable, quick-drying water shoes are perfect for hiking,
+                     beach activities, surfing, and other outdoor sports.</li>
+                <li>These breathable, quick-drying water shoes are perfect for hiking,
+                     beach activities, surfing, and other outdoor sports.</li>
+                <li>Suitable for a variety of activities like running, gym, travel, and casual outings.</li>
+                <li>Available Sizes: 40, 41, 42, 43, 44</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="149.55">GH₵ 149.55</span>
+                <button class="add-btn" onclick="addToCart('GALUIN Fashion Men\'s Shoes Casual Breathable', 149.55)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/GALUIN Men Leather Shoes Strap Breathable Non-slip Casual Loafers.jpg" alt="GALUIN Men Leather Shoes Strap Breathable Non-slip Casual Loafers">
+        </div>
+        <div class="card-body">
+            <h3>GALUIN Men Leather Shoes Strap Breathable Non-slip Casual Loafers</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Breathable Quick-Dry Mesh</li>
+                <li>Ultra-Grip Non-Slip Outsole</li>
+                <li>Ergonomic Five-Finger Design</li>
+                <li>Comfortable and Lightweight</li>
+                <li>Multi-Terrain Versatility</li>
+                <li>Available in Black Colour</li>
+                <li>Available Sizes: 40, 41, 42, 43, 44</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="158.99">GH₵ 158.99</span>
+                <button class="add-btn" onclick="addToCart('GALUIN Men Leather Shoes Strap Breathable Non-slip Casual Loafers', 158.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Product 3 -->
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/TOUPHY Men's British Style Leather Shoes.jpg" alt="TOUPHY Men's British Style Leather Shoes">
+        </div>
+        <div class="card-body">
+            <h3>TOUPHY Men's British Style Leather Shoes</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Timeless British Aesthetic</li>
+                <li>Premium "No-Break-In" Comfort</li>
+                <li>Durable Anti-Slip Construction</li>
+                <li>Ultimate Wardrobe Versatility</li>
+                <li>Available in these Sizes 40, 41, 42, 43, 44, 45, 46</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="178.99">GH₵ 178.99</span>
+                <button class="add-btn" onclick="addToCart('TOUPHY Men\'s British Style Leather Shoes', 178.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/Men's Classic Formal Shoes.jpg" alt="Men's Classic Formal Shoes">
+        </div>
+        <div class="card-body">
+            <h3>Men's Classic Formal Shoes</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Trend-Forward Contemporary Design</li>
+                <li>Classic Formal Design</li>
+                <li>Youth-Centric Comfort & Style</li>
+                <li>Innovative Self-Expression</li>
+                <li>Available in Black Colour</li>
+                <li>Available Sizes: 41, 42, 43, 44, 45, 46</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="178.29">GH₵ 178.29</span>
+                <button class="add-btn" onclick="addToCart('Men\'s Classic Formal Shoes', 178.29)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/TOUPHY Leather Sneakers.jpg" alt="TOUPHY Leather Sneakers">
+        </div>
+        <div class="card-body">
+            <h3>TOUPHY Leather Sneakers</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Premium Hand-Sewn Craftsmanship</li>
+                <li>Adaptive Elastic Fit</li>
+                <li>Anti-Chafe Breathable Interior</li>
+                <li>Durable Non-Slip Sole</li>
+                <li>High-Traction Stability Sole</li>
+                <li>Available Sizes: 40, 41, 42, 43, 44, 45, 46</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="170.19">GH₵ 170.19</span>
+                <button class="add-btn" onclick="addToCart('TOUPHY Leather Sneakers', 170.19)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/Banagat Men Comfortable Casual Sport Running Lace Up Unisex Sneakers.jpg" alt="Banagat Men Comfortable Casual Sport Running Lace Up Unisex Sneakers">
+        </div>
+        <div class="card-body">
+            <h3>Banagat Men Comfortable Casual Sport Running Lace Up Unisex Sneakers</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Modern "Trend-Setter" Aesthetic</li>
+                <li>High-Endurance Engineering</li>
+                <li>All-Day Comfort & Support</li>
+                <li>versatile Lifestyle Performance</li>
+                <li>Available in white Colour</li>
+                <li>Available Sizes: 37, 38, 39, 40, 41, 42, 43, 44, 45</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="200.00">GH₵ 200.00</span>
+                <button class="add-btn" onclick="addToCart('Banagat Men Comfortable Casual Sport Running Lace Up Unisex Sneakers', 200.00)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/ASHION Men's Lace-Up Casual Sport Sneakers.jpg" alt="ASHION Men's Lace-Up Casual Sport Sneakers">
+        </div>
+        <div class="card-body">
+            <h3>ASHION Men's Lace-Up Casual Sport Sneakers</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Hybrid Breathable Construction</li>
+                <li>Customized Cushioned Support</li>
+                <li>All-Day Comfort & Support</li>
+                <li>High-Traction Anti-Slip Sole</li>
+                <li>Bold Street-Style Aesthetic</li>
+                <li>Available Sizes: 41, 42, 43, 44, 45</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="175.00">GH₵ 175.00</span>
+                <button class="add-btn" onclick="addToCart('ASHION Men\'s Lace-Up Casual Sport Sneakers', 175.00)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/GALUIN Men's Casual Sneakers.jpg" alt="GALUIN Men's Casual Sneakers">
+        </div>
+        <div class="card-body">
+            <h3>GALUIN Men's Casual Sneakers</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Trend-Setting Minimalist Design</li>
+                <li>Universal Style Versatility</li>
+                <li>Premium Precision Craftsmanship</li>
+                <li>Featherlight All-Day Comfort</li>
+                <li>Bold Street-Style Aesthetic</li>
+                <li>Available Sizes: 40, 41, 42, 43, 44</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="189.99">GH₵ 189.99</span>
+                <button class="add-btn" onclick="addToCart('GALUIN Men\'s Casual Sneakers', 189.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/AIDAILU Men's Sneakers Sports Shoes Canvas.jpg" alt="AIDAILU Men's Sneakers Sports Shoes Canvas">
+        </div>
+        <div class="card-body">
+            <h3>AIDAILU Men's Sneakers Sports Shoes Canvas</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Breathable Textured Canvas Upper</li>
+                <li>Durable Wear-Resistant Rubber Sole:</li>
+                <li>Minimalist Precision Craftsmanship</li>
+                <li>All-Day Ergonomic Comfort</li>
+                <li>Available in Brown</li>
+                <li>Available Sizes: 41, 42, 43, 44</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="154.99">GH₵ 154.99</span>
+                <button class="add-btn" onclick="addToCart('AIDAILU Men\'s Sneakers Sports Shoes Canvas', 154.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/FUXING FASHION Men Shoes Sneakers.jpg" alt="FUXING FASHION Men Shoes Sneakers">
+        </div>
+        <div class="card-body">
+            <h3>FUXING FASHION Men Shoes Sneakers</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Advanced Breathable Fiber Upper</li>
+                <li>Soft Anti-Slip Rubber Outsole</li>
+                <li>Heat-Dissipating Moisture Control</li>
+                <li>Versatile "Multi-Occasion" Style</li>
+                <li>Available in Black and White</li>
+                <li>Available Sizes: 41, 42, 43, 44</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="109.99">GH₵ 109.99</span>
+                <button class="add-btn" onclick="addToCart('FUXING FASHION Men Shoes Sneakers', 109.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/SXCHEN Men Fashion Shoes Sneakers Canvas.jpg" alt="SXCHEN Men Fashion Shoes Sneakers Canvas">
+        </div>
+        <div class="card-body">
+            <h3>SXCHEN Men Fashion Shoes Sneakers Canvas</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Breathable "Korean-Trend" Design</li>
+                <li>Fatigue-Free Arch Support</li>
+                <li>High-Traction Vulcanized Sole</li>
+                <li>Ultra-Lightweight Multi-Sport Utility</li>
+                <li>Available in Blue and White</li>
+                <li>Available Sizes: 43, 44</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="154.99">GH₵ 154.99</span>
+                <button class="add-btn" onclick="addToCart('SXCHEN Men Fashion Shoes Sneakers Canvas', 154.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/AIDAILU Men's Shoes Versatile Breathable Casual.jpg" alt="AIDAILU Men's Shoes Versatile Breathable Casual">
+        </div>
+        <div class="card-body">
+            <h3>AIDAILU Men's Shoes Versatile Breathable Casual</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Breathable Dual-Material Upper</li>
+                <li>Thick-Bottom Rubber Outsole</li>
+                <li>Cushioned EVA Interior</li>
+                <li>Timeless All-Black Versatility</li>
+                <li>Available Sizes: 41, 42, 43, 44</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="139.99">GH₵ 139.99</span>
+                <button class="add-btn" onclick="addToCart('AIDAILU Men\'s Shoes Versatile Breathable Casual', 139.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/GALUIN Men's Slip On Sneakers Driving Shoes 2.jpg" alt="GALUIN Men's Slip On Sneakers Driving Shoes 2">
+        </div>
+        <div class="card-body">
+            <h3>GALUIN Men's Slip On Sneakers Driving Shoes</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Eco-Friendly Quality Assurance</li>
+                <li>Precision-Fit Engineering</li>
+                <li>Risk-Free Satisfaction Guarantee</li>
+                <li>Available in White</li>
+                <li>Available Sizes: 43, 44, 45</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="154.99">GH₵ 154.99</span>
+                <button class="add-btn" onclick="addToCart('GALUIN Men\'s Slip On Sneakers Driving Shoes', 154.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Shoes/AIDAILU Men's Canvas Sneakers.jpg" alt="AIDAILU Men's Canvas Sneakers">
+        </div>
+        <div class="card-body">
+            <h3>AIDAILU Men's Canvas Sneakers</h3>
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>3D Breathing Mesh Technology</li>
+                <li>Cloud-Cushioned Traction Sole</li>
+                <li>Reinforced Anti-Collision Toe Guard</li>
+                <li>Ergonomic Zero-Pressure Flexibility</li>
+                <li>Available In Beown Colour</li>
+                <li>Available Sizes: 42, 44</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="155.99">GH₵ 159.99</span>
+                <button class="add-btn" onclick="addToCart('AIDAILU Men\'s Canvas Sneakers', 155.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+   
+<!-- Cart Elements -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div id="cart-sidebar">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size: 2rem;">Order Summary</h2>
+        <span onclick="toggleCart()" style="cursor:pointer; font-size:3rem; line-height:1;">&times;</span>
+    </div>
+    
+    <div class="cart-items" id="cart-items-list">
+        <!-- Persistent items render here -->
+    </div>
+
+    <div class="cart-total-section">
+        <div class="total-row">
+            <span>Total:</span>
+            <span id="cart-total-amount" style="color:var(--accent-blue)">GH₵ 0.00</span>
+        </div>
+        <p style="color:var(--success); text-align:center; font-weight:700; margin-bottom:20px;">✓ FREE SHIPPING IN GHANA</p>
+        <button class="whatsapp-btn" onclick="completeOrder()">
+            Complete via WhatsApp
+        </button>
+    </div>
+</div>
+
+<script>
+    // 1. GHS Formatter (Standard)
+    const ghs = new Intl.NumberFormat('en-GH', {
+        style: 'currency',
+        currency: 'GHS',
+    });
+
+    // 2. Load Global Cart
+    let cart = JSON.parse(localStorage.getItem('preorder_cart')) || [];
+    const WHATSAPP_NUMBER = "1234567890"; // YOUR REAL NUMBER
+
+    function toggleCart(open = false) {
+        const sidebar = document.getElementById('cart-sidebar');
+        const overlay = document.getElementById('overlay');
+        if(open === true) {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        } else {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+        updateCartUI();
+    }
+
+    function addToCart(name, price) {
+        cart.push({ name, price });
+        localStorage.setItem('preorder_cart', JSON.stringify(cart));
+        updateCartUI();
+        toggleCart(true);
+    }
+
+    function updateCartUI() {
+        const list = document.getElementById('cart-items-list');
+        const countSpan = document.getElementById('cart-count');
+        const totalSpan = document.getElementById('cart-total-amount');
+        
+        countSpan.innerText = cart.length;
+        
+        if (cart.length === 0) {
+            list.innerHTML = '<p style="text-align:center; color:var(--text-dim); margin-top:50px;">Your cart is empty.</p>';
+            totalSpan.innerText = ghs.format(0);
+            return;
+        }
+
+        let total = 0;
+        list.innerHTML = cart.map((item, index) => {
+            total += item.price;
+            return `
+                <div class="cart-item">
+                    <div>
+                        <strong style="display:block;">${item.name}</strong>
+                        <small style="color:var(--accent-blue)">${ghs.format(item.price)}</small>
+                    </div>
+                    <span onclick="removeItem(${index})" style="color:#ff4b2b; cursor:pointer; font-weight:800; font-size:0.75rem;">REMOVE</span>
+                </div>
+            `;
+        }).join('');
+
+        totalSpan.innerText = ghs.format(total);
+    }
+
+    function removeItem(index) {
+        cart.splice(index, 1);
+        localStorage.setItem('preorder_cart', JSON.stringify(cart));
+        updateCartUI();
+    }
+
+    function completeOrder() {
+        if (cart.length === 0) return;
+
+        let total = document.getElementById('cart-total-amount').innerText;
+        let orderSummary = "🛒 *NEW PRE-ORDER REQUEST*\n\n";
+        cart.forEach((item, i) => {
+            orderSummary += `${i + 1}. ${item.name} - ${ghs.format(item.price)}\n`;
+        });
+        orderSummary += `\n*TOTAL:* ${total}\n*SHIPPING:* FREE\n\n_Summary copied to clipboard automatically._`;
+
+        navigator.clipboard.writeText(orderSummary).then(() => {
+            alert("Order summary copied to clipboard!");
+            window.open(`https://wa.me/233534767937?text=${encodeURIComponent(orderSummary)}`, "_blank");
+    });
+    }
+
+    window.onload = updateCartUI;
+</script>
+
+</body>
+</html>

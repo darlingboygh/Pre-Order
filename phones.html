@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phones Gear | PreOrder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050a10;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --accent-blue: #007aff;
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --success: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body { 
+            background-color: var(--bg); 
+            color: var(--text-main);
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 50% 0%, #001f3f, #050a10);
+            padding-bottom: 100px;
+        }
+
+        /* --- Floating Modern Header --- */
+        header {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1200px; padding: 15px 30px;
+            background: rgba(10, 20, 30, 0.8); backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); border-radius: 100px;
+            display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+        }
+
+        .logo { font-size: 1.4rem; font-weight: 800; text-decoration: none; color: #fff; }
+        .logo span { color: var(--accent-blue); }
+
+        .cart-trigger {
+            background: var(--accent-blue); color: white; padding: 8px 20px;
+            border-radius: 50px; font-weight: 600; cursor: pointer; border: none;
+        }
+
+        /* --- Hero Section --- */
+        .hero { padding: 150px 6% 60px; text-align: center; }
+        .hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; }
+        .back-btn { color: var(--accent-blue); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+        /* --- Product Grid --- */
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px; padding: 0 6%; max-width: 1300px; margin: 0 auto;
+        }
+
+        .card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 30px; overflow: hidden; transition: 0.4s;
+            display: flex; flex-direction: column;
+        }
+
+        .card:hover { transform: translateY(-10px); border-color: var(--accent-blue); }
+
+        .card-img { width: 100%; height: 260px; overflow: hidden; transform: scale(1.1); }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; }
+        .card:hover .card-img img { transform: scale(1.1); }
+
+        .card-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-body h3 { font-size: 1.5rem; margin-bottom: 15px; }
+
+        /* Specs Styling */
+        .specs-label { font-size: 0.7rem; font-weight: 800; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; }
+        .spec-list { list-style: none; margin-bottom: 25px; }
+        .spec-list li { font-size: 0.9rem; color: var(--text-dim); margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .spec-list li::before { content: "✓"; color: var(--accent-blue); font-weight: 900; }
+
+        .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+        .price { font-size: 1.4rem; font-weight: 800; color: #fff; }
+
+        .add-btn {
+            background: white; color: var(--bg); border: none; padding: 12px 20px;
+            border-radius: 14px; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .add-btn:hover { background: var(--accent-blue); color: white; }
+
+        /* --- Ultra-Modern Cart Sidebar --- */
+        #cart-sidebar {
+            position: fixed; top: 0; right: -100%; width: 400px; height: 100%;
+            background: rgba(5, 10, 16, 0.98); backdrop-filter: blur(30px);
+            z-index: 2000; transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 40px; border-left: 1px solid var(--glass-border);
+            display: flex; flex-direction: column;
+        }
+        #cart-sidebar.active { right: 0; }
+
+        .cart-items { flex-grow: 1; overflow-y: auto; margin: 30px 0; }
+        .cart-item {
+            background: rgba(255,255,255,0.05); padding: 15px; border-radius: 18px;
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;
+        }
+
+        .cart-total-section { border-top: 1px solid var(--glass-border); padding-top: 20px; }
+        .total-row { display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
+        .free-ship { color: var(--success); text-align: center; font-size: 0.85rem; font-weight: 700; margin-bottom: 20px; display: block; }
+
+        .whatsapp-btn {
+            background: var(--success); color: white; border: none; width: 100%;
+            padding: 20px; border-radius: 18px; font-weight: 800; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1rem;
+        }
+
+        .overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:1999; }
+        .overlay.active { display:block; }
+
+        @media (max-width: 500px) { #cart-sidebar { width: 100%; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">Pre<span>Order</span></a>
+    <button class="cart-trigger" onclick="toggleCart()">
+        Cart (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<div class="hero">
+    <a href="index.html" class="back-btn">← Back to Hub</a>
+    <h1>Phones Gear</h1>
+</div>
+
+<div class="grid">
+    <!-- Product 1 -->
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/Airpod Pro 5s.webp" alt="Airpod Pro 5s">
+        </div>
+        <div class="card-body">
+            <h3>Airpod Pro 5s</h3>
+            <span class="specs-label">Premium Specs</span>
+            <ul class="spec-list">
+                <li>Advanced Bluetooth 5.1 Connectivity</li>
+                <li>Dual-Engine Noise Reduction</li>
+                <li>10-16 Hour Extended Playtime</li>
+                <li>Secure-Grip Sports Design</li>
+                
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="105.64">GH₵ 105.64</span>
+                <button class="add-btn" onclick="addToCart('Airpod Pro 5s', 105.64)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/Oraimo Watch 5 Lite 2.01.webp" alt="Oraimo Watch 5 Lite 2.01">
+        </div>
+        <div class="card-body">
+            <h3>Oraimo Watch 5 Lite </h3>
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Expansive 2.01" HD Vivid Display</li>
+                <li>Ultra-Long 28-Day Battery Life</li>
+                <li>Comprehensive 24/7 Health & Fitness Suite</li>
+                <li>Wireless HD Calling & IP68 Durability</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="209.55">GH₵ 209.55</span>
+                <button class="add-btn" onclick="addToCart('Oraimo Watch 5 Lite', 209.55)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/Kingnote 30000 MAh Power Bank.jpg" alt="Kingnote 30000 MAh Power Bank">
+        </div>
+        <div class="card-body">
+            <h3>Kingnote 30000 MAh Power Bank</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Massive 30,000mAh Ultra-Capacity</li>
+                <li>Dual-Device Universal Charging</li>
+                <li>Intelligent LED Display & Flashlight</li>
+                <li>Advanced Smart-IC Safety Suite</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="199.99">GH₵ 199.99</span>
+                <button class="add-btn" onclick="addToCart('Kingnote 30000 MAh Power Bank', 199.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Product 3 -->
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/Oraimo Powerbank Q21.webp" alt="Oraimo PowerNova Q21 20000mAh Power Bank">
+        </div>
+        <div class="card-body">
+            <h3>Oraimo PowerNova Q21 20000mAh Power Bank</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>High-Speed AniFast™ Technology</li>
+                <li>Triple-Device Universal Charging</li>
+                <li>Smart Real-Time Power Monitoring</li>
+                <li>15-Layer Industrial-Grade Safety</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="259.99">GH₵ 259.99</span>
+                <button class="add-btn" onclick="addToCart('Oraimo PowerNova Q21 20000mAh Power Bank', 259.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/TiLECC Ultra 7-in-1 Watch Band.jpg" alt="TiLECC Ultra 7-in-1 Watch Band">
+        </div>
+        <div class="card-body">
+            <h3>TiLECC Ultra 7-in-1 Watch Band</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Comprehensive 7-in-1 Health Suite</li>
+                <li>Ultra-Vibrant HD Large Display</li>
+                <li>Universal Compatibility & Custom Style</li>
+                <li>Rugged Waterproof Durability</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="170.29">GH₵ 170.29</span>
+                <button class="add-btn" onclick="addToCart('TiLECC Ultra 7-in-1 Watch Band', 170.29)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/X55 Ear Bud.jpg" alt="X55 Ear Bud">
+        </div>
+        <div class="card-body">
+            <h3>X55 Ear Bud</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Advanced Bluetooth 5.3 Technology</li>
+                <li>72-Hour Total Battery Life</li>
+                <li>Discreet "Mini Invisible" Design</li>
+                <li>IPX5 Waterproof & Dustproof</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="99.89">GH₵ 99.89</span>
+                <button class="add-btn" onclick="addToCart('X55 Ear Bud', 99.89)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/Smart Watch 7 In1 Bluetooth Call Wireless Charging Heart Rate Straps.jpg" alt="Smart Watch 7 In1 Bluetooth Call Wireless Charging Heart Rate Straps">
+        </div>
+        <div class="card-body">
+            <h3>Smart Watch 7 In1 Bluetooth Call Wireless Charging Heart Rate Straps</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>7-in-1 Comprehensive Health Suite</li>
+                <li>Vibrant High-Definition Large Display</li>
+                <li>Rugged Waterproof Durability</li>
+                <li>Universal Sync & Extended Battery</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="170.00">GH₵ 170.00</span>
+                <button class="add-btn" onclick="addToCart('Smart Watch 7 In1 Bluetooth Call Wireless Charging Heart Rate Straps', 170.00)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/Wireless Mobile Game Controller.jpg" alt="Wireless Mobile Game Controller">
+        </div>
+        <div class="card-body">
+            <h3>Wireless Mobile Game Controller</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Universal Compatibility</li>
+                <li>Dual Connectivity</li>
+                <li>Ergonomic Build</li>
+                <li>Rechargeable Power</li>
+                <li>Built-in Gaming Mode</li>
+                <li>Multi-Mode Functionality:</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="179.99">GH₵ 179.99</span>
+                <button class="add-btn" onclick="addToCart('Wireless Mobile Game Controller', 179.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/TiLECC Bluetooth Air PRO3 Wireless Headset.jpg" alt="TiLECC Bluetooth Air PRO3 Wireless Headset">
+        </div>
+        <div class="card-body">
+            <h3>TiLECC Bluetooth Air PRO3 Wireless Headset</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Universal Compatibility</li>
+                <li>Ergonomic & Durable Design</li>
+                <li>High-Quality Sound & Connectivity</li>
+                <li>Smart Features & Compatibility:</li>
+                <li>Reliable Battery</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="99.99">GH₵ 99.99</span>
+                <button class="add-btn" onclick="addToCart('TiLECC Bluetooth Air PRO3 Wireless Headset', 99.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/Cat Ear luminous Bluetooth Headset.jpg" alt="Cat Ear luminous Bluetooth Headset">
+        </div>
+        <div class="card-body">
+            <h3>Cat Ear luminous Bluetooth Headset</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Dual Connectivity & Playback</li>
+                <li>Immersive Audio & Communication</li>
+                <li>Fun & Adjustable Design</li>
+                <li>Universal Compatibility</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="119.89">GH₵ 119.89</span>
+                <button class="add-btn" onclick="addToCart('Cat Ear luminous Bluetooth Headset', 119.89)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/T900 Ultra2 Smart Watch.jpg" alt="T900 Ultra2 Smart Watch">
+        </div>
+        <div class="card-body">
+            <h3>T900 Ultra2 Smart Watch</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Large Display & Premium Build</li>
+                <li>Dual Bluetooth Calling & Alerts</li>
+                <li>Comprehensive Health & Fitness</li>
+                <li>Smart Features & Compatibility</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="158.99">GH₵ 158.99</span>
+                <button class="add-btn" onclick="addToCart('T900 Ultra2 Smart Watch', 158.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/Oraimo Traveler 12 Byte 20000mAh 12W PowerBank.webp" alt="Oraimo Traveler 12 Byte 20000mAh 12W PowerBank">
+        </div>
+        <div class="card-body">
+            <h3>Oraimo Traveler 12 Byte 20000mAh 12W PowerBank</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Premium Comfort</li>
+                <li>Convenient Design</li>
+                <li>Versatile Functionality</li>
+                <li>Multi-Pack Value</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="199.99">GH₵ 199.99</span>
+                <button class="add-btn" onclick="addToCart('Oraimo Traveler 12 Byte 20000mAh 12W PowerBank', 199.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/TiLECC wireless earphones bluetooth.jpg" alt="TiLECC wireless earphones bluetooth">
+        </div>
+        <div class="card-body">
+            <h3>TiLECC wireless earphones bluetooth</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Advanced Connectivity</li>
+                <li>Superior Sound & Call Quality</li>
+                <li>High-Capacity Power</li>
+                <li>Smart & Durable Design</li>
+                <li>Universal Compatibility</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="109.99">GH₵ 109.99</span>
+                <button class="add-btn" onclick="addToCart('TiLECC wireless earphones bluetooth', 109.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/P9 True Wireless Bluetooth headset.jpg" alt="P9 True Wireless Bluetooth headset">
+        </div>
+        <div class="card-body">
+            <h3>P9 True Wireless Bluetooth headset</h3> 
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Stable Multi-Mode Connectivity</li>
+                <li>High-Fidelity Audio & Calls</li>
+                <li>Impressive Battery Life</li>
+                <li>Comfortable & Portable Design</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="103.99">GH₵ 103.99</span>
+                <button class="add-btn" onclick="addToCart('P9 True Wireless Bluetooth headset', 103.99)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="card">
+        <div class="card-img">
+            <img src="/logos/Phone/bensoo R1 Selfie Stick Tripod With Remote – Extendable.jpg" alt="bensoo R1 Selfie Stick Tripod With Remote – Extendable">
+        </div>
+        <div class="card-body">
+            <h3>bensoo R1 Selfie Stick Tripod With Remote – Extendable</h3>
+            <span class="specs-label">Product Specs</span>
+            <ul class="spec-list">
+                <li>Versatile 2-in-1 Design</li>
+                <li>Durable & Portable Build</li>
+                <li>Adjustable Length</li>
+                <li>Wireless Remote Control</li>
+                <li>Flexible Orientation</li>
+            </ul>
+            <div class="card-footer">
+                <span class="price" data-price="85.00">GH₵ 85.00</span>
+                <button class="add-btn" onclick="addToCart('bensoo R1 Selfie Stick Tripod With Remote – Extendable', 85.00)">Pre-Order</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+   
+<!-- Cart Elements -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div id="cart-sidebar">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size: 2rem;">Order Summary</h2>
+        <span onclick="toggleCart()" style="cursor:pointer; font-size:3rem; line-height:1;">&times;</span>
+    </div>
+    
+    <div class="cart-items" id="cart-items-list">
+        <!-- Persistent items render here -->
+    </div>
+
+    <div class="cart-total-section">
+        <div class="total-row">
+            <span>Total:</span>
+            <span id="cart-total-amount" style="color:var(--accent-blue)">GH₵ 0.00</span>
+        </div>
+        <p style="color:var(--success); text-align:center; font-weight:700; margin-bottom:20px;">✓ FREE SHIPPING IN GHANA</p>
+        <button class="whatsapp-btn" onclick="completeOrder()">
+            Complete via WhatsApp
+        </button>
+    </div>
+</div>
+
+<script>
+    // 1. GHS Formatter (Standard)
+    const ghs = new Intl.NumberFormat('en-GH', {
+        style: 'currency',
+        currency: 'GHS',
+    });
+
+    // 2. Load Global Cart
+    let cart = JSON.parse(localStorage.getItem('preorder_cart')) || [];
+    const WHATSAPP_NUMBER = "1234567890"; // YOUR REAL NUMBER
+
+    function toggleCart(open = false) {
+        const sidebar = document.getElementById('cart-sidebar');
+        const overlay = document.getElementById('overlay');
+        if(open === true) {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        } else {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+        updateCartUI();
+    }
+
+    function addToCart(name, price) {
+        cart.push({ name, price });
+        localStorage.setItem('preorder_cart', JSON.stringify(cart));
+        updateCartUI();
+        toggleCart(true);
+    }
+
+    function updateCartUI() {
+        const list = document.getElementById('cart-items-list');
+        const countSpan = document.getElementById('cart-count');
+        const totalSpan = document.getElementById('cart-total-amount');
+        
+        countSpan.innerText = cart.length;
+        
+        if (cart.length === 0) {
+            list.innerHTML = '<p style="text-align:center; color:var(--text-dim); margin-top:50px;">Your cart is empty.</p>';
+            totalSpan.innerText = ghs.format(0);
+            return;
+        }
+
+        let total = 0;
+        list.innerHTML = cart.map((item, index) => {
+            total += item.price;
+            return `
+                <div class="cart-item">
+                    <div>
+                        <strong style="display:block;">${item.name}</strong>
+                        <small style="color:var(--accent-blue)">${ghs.format(item.price)}</small>
+                    </div>
+                    <span onclick="removeItem(${index})" style="color:#ff4b2b; cursor:pointer; font-weight:800; font-size:0.75rem;">REMOVE</span>
+                </div>
+            `;
+        }).join('');
+
+        totalSpan.innerText = ghs.format(total);
+    }
+
+    function removeItem(index) {
+        cart.splice(index, 1);
+        localStorage.setItem('preorder_cart', JSON.stringify(cart));
+        updateCartUI();
+    }
+
+    function completeOrder() {
+        if (cart.length === 0) return;
+
+        let total = document.getElementById('cart-total-amount').innerText;
+        let orderSummary = "🛒 *NEW PRE-ORDER REQUEST*\n\n";
+        cart.forEach((item, i) => {
+            orderSummary += `${i + 1}. ${item.name} - ${ghs.format(item.price)}\n`;
+        });
+        orderSummary += `\n*TOTAL:* ${total}\n*SHIPPING:* FREE\n\n_Summary copied to clipboard automatically._`;
+
+        navigator.clipboard.writeText(orderSummary).then(() => {
+            alert("Order summary copied to clipboard!");
+            window.open(`https://wa.me/233534767937?text=${encodeURIComponent(orderSummary)}`, "_blank");
+    });
+    }
+
+    window.onload = updateCartUI;
+</script>
+
+</body>
+</html>
